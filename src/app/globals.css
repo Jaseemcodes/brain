@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #03060c;
+  --paper-2: #0f1a2b;
+  --surface: #08101c;
+  --ink: #eaf2fb;
+  --ink-soft: #9db0c8;
+  --line: #1b2840;
+  --sky: #1aa3ff;
+  --sky-deep: #0567c4;
+  --night: #000000;
+  --finance: #1aa3ff;
+  --legal: #3b63ff;
+  --liaison: #0fb3c4;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-night: var(--night);
+  --color-finance: var(--finance);
+  --color-legal: var(--legal);
+  --color-liaison: var(--liaison);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-sora);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--sky);
+  color: white;
+}
+
+/* Soft bright backdrop used behind heroes */
+.bright-field {
+  background:
+    radial-gradient(60% 50% at 78% 30%, rgba(26, 163, 255, 0.18), transparent 70%),
+    radial-gradient(45% 40% at 10% 10%, rgba(59, 99, 255, 0.10), transparent 70%),
+    linear-gradient(180deg, #050a14 0%, var(--paper) 100%);
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(140, 180, 230, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 180, 230, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, black, transparent 80%);
+}
+
+/* Logo capsule: the original logo sits on its own dark ground */
+.logo-capsule {
+  background: var(--night);
+  box-shadow:
+    0 10px 30px -12px rgba(5, 103, 196, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+.brain-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.spin-slow {
+  animation: orbit-spin 28s linear infinite;
+}
+.spin-slower {
+  animation: orbit-spin 46s linear infinite reverse;
+}
+.pulse-ring {
+  animation: pulse-ring 2.6s ease-out infinite;
+}
+.dash-flow {
+  stroke-dasharray: 4 8;
+  animation: dash-flow 1.2s linear infinite;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: sheen 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Intro only once per tab session (set by inline script in layout) */
+html[data-intro="seen"] #intro-overlay {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  #intro-overlay {
+    display: none;
+  }
+  .sheen::after {
+    display: none;
+  }
+}
